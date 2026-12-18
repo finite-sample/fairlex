@@ -5,7 +5,7 @@ build-backend = "uv_build"
 [project]
 name = "fairlex"
 version = "0.5.0"
-description = "Leximin calibration for survey weights"
+description = "Calibrate survey weights when targets conflict: make the worst percentage miss across margins as small as possible"
 authors = [
   { name = "Gaurav Sood" },
 ]
@@ -28,6 +28,15 @@ classifiers = [
   "Intended Audience :: Science/Research",
   "Topic :: Scientific/Engineering :: Mathematics",
   "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Sociology",
+]
+keywords = [
+    "survey weights",
+    "survey weighting",
+    "calibration",
+    "raking",
+    "leximin",
+    "survey sampling",
 ]
 
 [project.urls]
@@ -35,6 +44,7 @@ Homepage = "https://github.com/finite-sample/fairlex"
 Documentation = "https://finite-sample.github.io/fairlex/"
 Repository = "https://github.com/finite-sample/fairlex"
 "Bug Tracker" = "https://github.com/finite-sample/fairlex/issues"
+Changelog = "https://github.com/finite-sample/fairlex/blob/main/CHANGELOG.md"
 
 [tool.uv.build-backend]
 module-name = "fairlex"

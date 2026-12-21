@@ -54,13 +54,13 @@ simcheck = { git = "https://github.com/finite-sample/simcheck", rev = "v0.1.0" }
 
 [dependency-groups]
 dev = [
-  "ruff>=0.14",
+  "ruff>=0.17.7",
   "pyright>=1.1.390",
   "pre-commit>=4",
   { include-group = "test" },
 ]
 test = [
-    "hypothesis>=6.100",
+    "hypothesis>=6.173.3",
     "pytest>=8",
     "pytest-cov>=6",
 ]
@@ -76,7 +76,7 @@ docs = [
 bench = [
     "polars>=1.0",
     "simcheck",
-    "svy>=0.30",
+    "svy>=2026.1.1",
 ]
 
 [tool.ruff]

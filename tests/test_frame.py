@@ -24,6 +24,20 @@ def survey():
     )
 
 
+@pytest.mark.parametrize(("total", "second"), [(None, 20), (100, 80 / 3)])
+def test_clipping_with_and_without_a_total(total, second):
+    # The first weight caps at 40. With the total, (w - 20)/20 = (60 - w)/100.
+    data = pd.DataFrame({"group": ["a", "b"], "base": [20, 20]})
+    report = calibrate(
+        data,
+        {"group": {"a": 80, "b": 20}},
+        base_weight="base",
+        bounds=(0.5, 2),
+        total=total,
+    )
+    np.testing.assert_allclose(report.weights, [40, second], rtol=ACC)
+
+
 def test_matches_the_matrix_api(survey):
     targets = {
         "sex": {"f": 210.0, "m": 190.0},

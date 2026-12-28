@@ -15,3 +15,10 @@ repos:
       - id: check-merge-conflict
       - id: check-case-conflict
       - id: debug-statements
+  - repo: https://github.com/lycheeverse/lychee
+    rev: b11605dbfbbf36c665822b03e454b6ddb46b6cf0
+    hooks:
+      - id: lychee
+        args:
+          [LYCHEE_VERSION=0.25.0, --offline, --include-fragments, --no-progress]
+        types_or: [markdown, rst, html]

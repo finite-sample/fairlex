@@ -32,7 +32,8 @@ the variation in realized sample size, only the Poisson bootstrap sees it.
 
 Gates come from simcheck (bands set by the replicate count, not hand-picked):
 ``assert_se_calibrated`` in every regime, and ``assert_unbiased`` and
-``assert_coverage`` in the first. Writes ``benchmarks/results/se_study.csv``.
+``assert_coverage`` in the first. The per-sample estimates, respondent
+counts and standard errors go to ``benchmarks/results/se_study_samples.csv``.
 
 Run: ``uv run --group bench python benchmarks/se_study.py``.
 """
@@ -144,7 +145,7 @@ def one_sample(task):
     sample["id"] = np.arange(len(sample))  # Poisson sampling: each unit a PSU
     boot = (
         svy.Sample(pl.from_pandas(sample), svy.Design(wgt="w0", psu="id"))
-        .weighting.create_bs_wgts(n_reps=N_BOOT, kind=kind, rep_prefix="bs", rstate=rng)
+        .weighting.create_bs_wgts(n_reps=N_BOOT, kind=kind, rep_prefix="bs", rng=rng)
         .data.to_pandas()
     )
     rep_cols = [c for c in boot.columns if c.startswith("bs")]
@@ -154,7 +155,7 @@ def one_sample(task):
     estimate = float(full @ sample["y"])
     rep_estimates = reps.to_numpy().T @ boot["y"].to_numpy()
     se = float(np.sqrt(np.mean((rep_estimates - estimate) ** 2)))
-    return estimate, se
+    return estimate, se, len(sample)
 
 
 def gate(check, *args):
@@ -193,13 +194,19 @@ def main():
     # reproduce and extend; samples run in parallel across processes.
     seeds = np.random.SeedSequence(7).spawn(MC_REPS)
     rows = []
+    samples = []
     with ProcessPoolExecutor() as pool:
         for (name, (_, _, expect_unbiased)), kind in (
             (item, kind) for item in regimes.items() for kind in BOOT_KINDS
         ):
             tasks = [(name, kind, s) for s in seeds]
-            out = np.array(list(pool.map(one_sample, tasks)))
-            estimates, ses = out[:, 0], out[:, 1]
+            draws = pd.DataFrame(
+                pool.map(one_sample, tasks), columns=["estimate", "se", "respondents"]
+            )
+            samples.append(
+                draws.assign(regime=name, bootstrap=kind, sample=draws.index)
+            )
+            estimates, ses = draws["estimate"].to_numpy(), draws["se"].to_numpy()
             result = simcheck.MonteCarloResult(
                 estimates=estimates,
                 standard_errors=ses,
@@ -228,6 +235,7 @@ def main():
             print(f"done: {name}, {kind}", flush=True)
     table = pd.DataFrame(rows)
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    pd.concat(samples).to_csv(OUT.with_name("se_study_samples.csv"), index=False)
     table.to_csv(OUT, index=False)
     summarize(table).to_csv(SUMMARY, index=False)
     with pd.option_context("display.width", 200, "display.max_columns", None):

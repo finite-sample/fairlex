@@ -25,13 +25,12 @@ calibration: replicate weights.
 Match the bootstrap to the design
 ---------------------------------
 
-When the weight bounds bind, calibration can no longer absorb the chance
+When weight bounds bind, calibration may no longer absorb all the chance
 variation in how many people respond. The estimate then moves with the
 realized sample size, and a replicate scheme that holds the sample size fixed
 misses that variation. Under Poisson sampling, where the sample size is
-random, use svy's ``kind="poisson"`` bootstrap rather than Rao-Wu. This is a
-general rule for calibrated estimates, not something specific to fairlex; the
-bounds are what expose it.
+random, svy's ``kind="poisson"`` bootstrap allows the replicate size to
+vary. The study below shows when that choice matters for this population.
 
 Evidence
 --------
@@ -48,20 +47,23 @@ pass bands are set by the number of simulated samples, not chosen by hand.
 * **Replication.** 400 simulated samples per regime, each with 200 bootstrap
   replicates. The estimand is the population total of the outcome.
 
-With correct targets and loose bounds, the estimate is unbiased, its standard
-error is right (1.05 to 1.06 times the true spread) and 95% intervals cover
-96%. Both bootstrap schemes pass every gate.
+With correct targets and loose bounds, the estimated bias rounds to zero,
+the mean standard errors are 1.05 to 1.06 times the sampling spread and
+95% intervals cover about 96% of the time. Both schemes pass every gate.
 
 With binding bounds (0.7x to 1.3x), the weights cannot undo the nonresponse,
 so the estimate is 17% low. That bias is why no interval covers. The Rao-Wu
 bootstrap reports a standard error only 0.36 times the true spread. The
-estimate tracks the realized sample size almost exactly (correlation 0.98),
-and Rao-Wu holds that size fixed. The Poisson bootstrap reports 1.02 times
-the true spread.
+estimate tracks the number of respondents (correlation 0.94 across 400
+samples), and Rao-Wu holds that count fixed. The Poisson bootstrap reports
+1.02 times the true spread.
 
-With disagreeing targets, the estimate inherits the targets' 1.5% error.
-Both schemes still measure its sampling spread correctly (1.05 to 1.06);
-coverage falls to 84% because of the bias, not because of the standard error.
+With one fixed set of disagreeing targets, the age and education counts
+sum to 5.11% and 4.26% below the population size, respectively, and the
+region counts sum to 2.55% above it. Across samples drawn with these
+targets, the estimated outcome total averages 1.5% below its true value.
+Both schemes still pass the standard error check (ratios of 1.05 to 1.06).
+With this bias, coverage falls to about 84%.
 
 .. csv-table:: 400 simulated samples per regime, 200 bootstrap replicates each
    :file: ../benchmarks/results/se_study_summary.csv

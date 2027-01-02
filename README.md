@@ -65,7 +65,7 @@ method tuned to that outcome can do better on it than a worst-case guarantee.
 Installation
 ------------
 
-``fairlex`` requires Python 3.12+ and depends on ``numpy>=1.26``, ``pandas>=2.1.1`` and
+``fairlex`` requires Python 3.14+ and depends on ``numpy>=1.26``, ``pandas>=2.1.1`` and
 ``scipy>=1.12``:
 
 ```bash

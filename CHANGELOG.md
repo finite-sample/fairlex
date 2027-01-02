@@ -9,6 +9,11 @@ that version.
 
 ## [Unreleased]
 
+## [0.6.0] - 2027-01-02
+
+- Require Python 3.14 or later. Python 3.13 users can stay on 0.5.0.
+- Require NumPy 2.3.2, pandas 2.3.3 and SciPy 1.16.1 or later.
+
 ## [0.5.0] - 2026-09-30
 
 ### Added

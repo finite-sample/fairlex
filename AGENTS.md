@@ -58,9 +58,9 @@ Both calibration methods solve sequential linear programming problems:
 Weight bounds are specified as multiplicative ratios relative to base weights (e.g., `min_ratio=0.5, max_ratio=2.0`).
 
 ### Dependencies
-- **Required**: numpy>=1.26.0, pandas>=2.1.1, scipy>=1.12.0
+- **Required**: numpy>=2.3.2, pandas>=2.3.3, scipy>=1.16.1
 - **Development**: pytest, pytest-cov, ruff, pyright, pre-commit
-- **Python**: 3.12+ (tested on 3.12, 3.13, 3.14 in CI)
+- **Python**: 3.14+ (tested on 3.14 and 3.15 in CI)
 
 ### Conventions
 This repo follows the [py-canon](https://github.com/gojiplus/py-canon) fleet
@@ -70,7 +70,7 @@ config comes from `py_canon.sphinx.configure`, docstrings are Google style
 must pass.
 
 ### Testing Strategy
-- CI runs on Python 3.12, 3.13, 3.14
+- CI runs on Python 3.14 and 3.15
 - Tests located in `tests/` directory with comprehensive coverage
 - Use `uv run pytest -q` for quiet output matching CI configuration  
 - Test categories: input validation, simple cases, edge cases, numerical stability

@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "fairlex"
-version = "0.5.0"
+version = "0.6.0"
 description = "Calibrate survey weights when targets conflict: make the worst percentage miss across margins as small as possible"
 authors = [
   { name = "Gaurav Sood" },
